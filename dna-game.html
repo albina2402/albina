@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive DNA Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        h1 { text-align: center; }
+        button { padding: 10px; font-size: 16px; }
+        #result { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive DNA Game</h1>
+        <p>Guess the nucleotide sequence!</p>
+        <button id="start-btn">Start Game</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const nucleotides = ['A', 'T', 'C', 'G'];
+        let sequence = '';
+
+        document.getElementById('start-btn').onclick = function() {
+            sequence = generateSequence(10);
+            document.getElementById('result').innerText = 'Sequence: ' + sequence;
+        };
+
+        function generateSequence(length) {
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += nucleotides[Math.floor(Math.random() * nucleotides.length)];
+            }
+            return result;
+        }
+    </script>
+</body>
+</html>
